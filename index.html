@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Apoyo para Jóvenes</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#eef2ff;
+text-align:center;
+}
+
+header{
+background:#4a6cf7;
+color:white;
+padding:20px;
+}
+
+.container{
+padding:20px;
+}
+
+button{
+background:#4a6cf7;
+color:white;
+border:none;
+padding:12px 20px;
+margin:10px;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#2f4cd6;
+transform:scale(1.05);
+}
+
+.card{
+display:none;
+background:white;
+margin:20px auto;
+padding:20px;
+border-radius:10px;
+max-width:500px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+textarea{
+width:90%;
+height:120px;
+border-radius:8px;
+padding:10px;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💙 Espacio de Apoyo para Jóvenes</h1>
+<p>No estás solo, siempre hay una forma de mejorar las cosas</p>
+</header>
+
+<div class="container">
+
+<h2>¿Qué necesitas hoy?</h2>
+
+<button onclick="mostrar('consejos')">💡 Ver Consejos</button>
+<button onclick="mostrar('emociones')">🧠 Expresar Emociones</button>
+<button onclick="mostrar('motivacion')">✨ Mensaje Motivador</button>
+
+<div id="consejos" class="card">
+<h3>Consejos para momentos difíciles</h3>
+<ul>
+<li>Habla con alguien de confianza.</li>
+<li>Respira profundo cuando estés estresado.</li>
+<li>Escribe lo que sientes.</li>
+<li>Recuerda que los problemas pueden mejorar.</li>
+</ul>
+</div>
+
+<div id="emociones" class="card">
+<h3>Escribe cómo te sientes</h3>
+
+<textarea placeholder="Escribe aquí tus pensamientos..."></textarea>
+<br>
+<button onclick="apoyo()">Enviar</button>
+
+<p id="mensajeApoyo"></p>
+</div>
+
+<div id="motivacion" class="card">
+<h3>Mensaje motivador</h3>
+
+<p id="frase"></p>
+
+<button onclick="nuevaFrase()">Ver otra frase</button>
+
+</div>
+
+</div>
+
+<script>
+
+function mostrar(id){
+
+document.getElementById("consejos").style.display="none";
+document.getElementById("emociones").style.display="none";
+document.getElementById("motivacion").style.display="none";
+
+document.getElementById(id).style.display="block";
+
+}
+
+function apoyo(){
+document.getElementById("mensajeApoyo").innerHTML =
+"Gracias por compartir lo que sientes. Recuerda que pedir ayuda es algo valiente 💙";
+}
+
+let frases = [
+"Los momentos difíciles no duran para siempre.",
+"Hablar de lo que sientes puede ayudarte mucho.",
+"Eres más fuerte de lo que crees.",
+"Siempre hay personas que quieren ayudarte.",
+"Tu bienestar es importante."
+];
+
+function nuevaFrase(){
+let random = Math.floor(Math.random()*frases.length);
+document.getElementById("frase").innerHTML = frases[random];
+}
+
+</script>
+
+</body>
+</html>
